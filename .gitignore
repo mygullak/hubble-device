@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.gradle/
+.build/
+.swiftpm/
+.dart_tool/
+.idea/
+*.iml
+local.properties
+pubspec.lock
+*.tgz
+.DS_Store
