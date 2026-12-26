@@ -61,7 +61,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   }
 
   it('1: flag off, or no key: the vendor is not touched', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     fetchMock.mockImplementation(answer({ ...config, device_token_enabled: false }))
     await expectNoToken('the device check is off for this client')
     fetchMock.mockImplementation(answer({ ...config, devicePublicKey: null }))
@@ -70,7 +70,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it('2: asks our config, then the vendor on our address', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     expect(fetchMock).not.toHaveBeenCalled()
     expect(await HubbleDevice.getDeviceToken()).toBe('token-1')
     expect(fetchMock.mock.calls[0][1].headers).toEqual({ 'X-CLIENT-ID': 'zet', 'X-PLATFORM': platform })
@@ -81,7 +81,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it('3: one vendor call for two calls at once and for a later one', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     const both = await Promise.all([HubbleDevice.getDeviceToken(), HubbleDevice.getDeviceToken()])
     vi.advanceTimersByTime(10 * MINUTE - 1)
     expect([...both, await HubbleDevice.getDeviceToken()]).toEqual(['token-1', 'token-1', 'token-1'])
@@ -95,7 +95,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
     [10, { ...config, deviceTokenCacheMinutes: 0 }],
   ])('4: a new token after %i minutes, and the config is read again', async (minutes, body) => {
     fetchMock.mockImplementation(answer(body))
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     await HubbleDevice.getDeviceToken()
     vi.advanceTimersByTime(minutes * MINUTE - 1)
     expect(await HubbleDevice.getDeviceToken()).toBe('token-1')
@@ -106,7 +106,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
 
   it('4: counts the age from before the vendor is called', async () => {
     vendor.get.mockImplementationOnce(() => new Promise((done) => setTimeout(() => done('slow'), 9_000)))
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     const first = HubbleDevice.getDeviceToken()
     await vi.advanceTimersByTimeAsync(9_000)
     expect(await first).toBe('slow')
@@ -115,7 +115,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it('4: switching the check off is seen at the next new token', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     await HubbleDevice.getDeviceToken()
     fetchMock.mockImplementation(answer({ ...config, device_token_enabled: false }))
     vi.advanceTimersByTime(10 * MINUTE)
@@ -123,21 +123,21 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it('5: clear, another client id or another environment drops the token', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     await HubbleDevice.getDeviceToken()
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     expect(await HubbleDevice.getDeviceToken()).toBe('token-1')
     HubbleDevice.clear()
     expect(await HubbleDevice.getDeviceToken()).toBe('token-2')
-    HubbleDevice.init('other')
+    HubbleDevice.init({ clientId: 'other' })
     expect(await HubbleDevice.getDeviceToken()).toBe('token-3')
-    HubbleDevice.init('other', 'dev')
+    HubbleDevice.init({ clientId: 'other', environment: 'dev' })
     expect(await HubbleDevice.getDeviceToken()).toBe('token-4')
   })
 
   it('5: a token still on its way when clear is called is not kept', async () => {
     vendor.get.mockImplementationOnce(() => new Promise((done) => setTimeout(() => done('late'), 1_000)))
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     const first = HubbleDevice.getDeviceToken()
     await vi.advanceTimersByTimeAsync(500)
     HubbleDevice.clear()
@@ -149,7 +149,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
 
   it('6: failures give null, say why, and the next call tries again', async () => {
     await expectNoToken('init was not called')
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     fetchMock.mockImplementationOnce(answer({}, 500))
     await expectNoToken('the client config answered 500')
     fetchMock.mockRejectedValueOnce(new TypeError('offline'))
@@ -162,7 +162,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it('6: gives up on a slow config after 5 seconds and a slow vendor after 10', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     fetchMock.mockImplementationOnce(() => new Promise(() => {}))
     let call = HubbleDevice.getDeviceToken()
     await vi.advanceTimersByTimeAsync(5_000)
@@ -176,14 +176,15 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it('6: a bad init is logged and does not throw', async () => {
-    HubbleDevice.init('')
-    HubbleDevice.init('zet', 'staging' as never)
-    expect(warn).toHaveBeenCalledTimes(2)
+    HubbleDevice.init({ clientId: '' })
+    HubbleDevice.init({ clientId: 'zet', environment: 'staging' as never })
+    HubbleDevice.init(undefined as never)
+    expect(warn).toHaveBeenCalledTimes(3)
     await expectNoToken('init was not called')
   })
 
   it('7: no vendor name in what the package exports or keeps', async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     await HubbleDevice.getDeviceToken()
     const names = [...Object.keys(await load()), ...Object.keys(HubbleDevice), ...Object.keys(sessionStorage)]
     expect(names.join()).not.toMatch(/finger|fpjs/i)
@@ -191,7 +192,7 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
 
   it('9: dev, prod, and prod when left out', async () => {
     for (const [environment, host] of [['dev', 'api.dev'], ['prod', 'api'], [undefined, 'api']] as const) {
-      HubbleDevice.init(`client-${environment}`, environment)
+      HubbleDevice.init({ clientId: `client-${environment}`, environment })
       await HubbleDevice.getDeviceToken()
       expect(fetchMock).toHaveBeenLastCalledWith(
         `https://${host}.myhubble.money/v1/client/config/minimal`,
@@ -201,11 +202,11 @@ describe.each(Object.entries(packages))('%s', (_, { load, platform, keepsOnReloa
   })
 
   it(`a reload ${keepsOnReload ? 'keeps' : 'forgets'} the token`, async () => {
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     await HubbleDevice.getDeviceToken()
     vi.resetModules()
     HubbleDevice = (await load()).HubbleDevice
-    HubbleDevice.init('zet')
+    HubbleDevice.init({ clientId: 'zet' })
     expect(await HubbleDevice.getDeviceToken()).toBe(keepsOnReload ? 'token-1' : 'token-2')
   })
 })

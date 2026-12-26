@@ -8,7 +8,7 @@ npm install @myhubble/device-web
 import { HubbleDevice } from '@myhubble/device-web'
 
 // once, when the app starts. use 'dev' while you test
-HubbleDevice.init('your-client-id', 'prod')
+HubbleDevice.init({ clientId: 'your-client-id', environment: 'prod' })
 
 // when the user taps claim
 const deviceToken = await HubbleDevice.getDeviceToken()

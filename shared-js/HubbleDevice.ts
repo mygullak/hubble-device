@@ -3,7 +3,7 @@ import { ReasonError, withTimeout } from './withTimeout'
 
 export interface HubbleDeviceApi {
   /** Call once, when the app starts. `environment` is `prod` when left out. */
-  init(clientId: string, environment?: Environment): void
+  init(options: { clientId: string; environment?: Environment }): void
   /** Call when the user taps claim. Null when there is no token; the reason is logged. */
   getDeviceToken(): Promise<string | null>
   /** Drops the token that is kept. */
@@ -98,7 +98,8 @@ export function createHubbleDevice(options: {
   }
 
   return {
-    init(clientId, environment = 'prod') {
+    init(options) {
+      const { clientId, environment = 'prod' } = options ?? {}
       if (typeof clientId !== 'string' || !clientId.trim()) {
         return log('init was called without a client id')
       }

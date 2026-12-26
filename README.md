@@ -14,7 +14,7 @@ Every package has the same three calls:
 
 | Call | What it does |
 |---|---|
-| `init(clientId, environment)` | Call once, when the app starts. `environment` is `dev` or `prod`, and `prod` if you leave it out. |
+| `init` with your client id and environment (`configure` on iOS) | Call once, when the app starts. `environment` is `dev` or `prod`, and `prod` if you leave it out. |
 | `getDeviceToken()` | Call when the user taps claim, and send the token to your server as `deviceToken`. |
 | `clear()` | Drops the token that is kept, for example on logout. |
 
