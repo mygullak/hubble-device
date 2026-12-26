@@ -12,3 +12,4 @@ pubspec.lock
 *.tgz
 .DS_Store
 device-react-native/v*/README.md
+Package.resolved

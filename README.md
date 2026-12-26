@@ -25,3 +25,6 @@ Call it only when the user taps claim, not on every screen. A token is reused fo
 ## Working on this repo
 
 `npm install`, then `npm test`, `npm run typecheck` and `npm run build` cover web and React Native. They share `shared-js`, which is copied into each build.
+## Working on iOS and Android
+
+`swift test` at the root runs the iOS tests on a Mac. `./gradlew testReleaseUnitTest` in `device-android` runs the Android ones. `Package.swift` and `jitpack.yml` have to sit at the root, and one version tag releases both.
