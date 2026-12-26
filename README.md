@@ -6,7 +6,7 @@ Gives your app a device token to send with a Hubble claim.
 |---|---|---|
 | Web | [device-web](device-web) | `@myhubble/device-web` |
 | React Native | [device-react-native](device-react-native) | `@myhubble/device-react-native` |
-| Flutter | [device-flutter](device-flutter) | `hubble_device` |
+| Flutter | [device-flutter](device-flutter/v2) | `hubble_device` |
 | iOS | [device-ios](device-ios) | `HubbleDevice` |
 | Android | [device-android](device-android) | `money.myhubble:hubble-device` |
 
