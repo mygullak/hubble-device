@@ -21,3 +21,7 @@ Every package has the same three calls:
 `getDeviceToken()` never throws. When there is no token it returns nothing and logs why; send the claim without `deviceToken`.
 
 Call it only when the user taps claim, not on every screen. A token is reused for about 10 minutes and then goes stale, so do not store it yourself.
+
+## Working on this repo
+
+`npm install`, then `npm test`, `npm run typecheck` and `npm run build` cover web and React Native. They share `shared-js`, which is copied into each build.

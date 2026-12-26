@@ -1,0 +1,32 @@
+{
+  "name": "@myhubble/device-web",
+  "version": "1.0.0",
+  "description": "Device token for Hubble claims, for the web",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mygullak/hubble-device.git",
+    "directory": "device-web"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@fingerprint/agent": "^4.2.0"
+  }
+}
