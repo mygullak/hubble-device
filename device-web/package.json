@@ -2,7 +2,7 @@
   "name": "@myhubble/device-web",
   "version": "1.0.0",
   "description": "Device token for Hubble claims, for the web",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mygullak/hubble-device.git",

@@ -28,3 +28,7 @@ Call it only when the user taps claim, not on every screen. A token is reused fo
 ## Working on iOS and Android
 
 `swift test` at the root runs the iOS tests on a Mac. `./gradlew testReleaseUnitTest` in `device-android` runs the Android ones. `Package.swift` and `jitpack.yml` have to sit at the root, and one version tag releases both.
+
+## Licence
+
+[MIT](LICENSE).
