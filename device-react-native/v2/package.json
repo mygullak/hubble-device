@@ -2,7 +2,7 @@
   "name": "@myhubble/device-react-native",
   "version": "2.0.0",
   "description": "Device token for Hubble claims, for React Native",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mygullak/hubble-device.git",

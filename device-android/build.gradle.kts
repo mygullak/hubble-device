@@ -38,6 +38,14 @@ publishing {
         register<MavenPublication>("release") {
             artifactId = "hubble-device"
             afterEvaluate { from(components["release"]) }
+            pom {
+                licenses {
+                    license {
+                        name.set("MIT")
+                        url.set("https://opensource.org/license/mit")
+                    }
+                }
+            }
         }
     }
 }
