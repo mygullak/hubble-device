@@ -1,0 +1,21 @@
+name: hubble_device
+description: Gives your app a device token to send with a Hubble claim.
+version: 1.0.0
+repository: https://github.com/mygullak/hubble-device
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  clock: ^1.1.1
+  fpjs_pro_plugin: ^4.13.1
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+
+dev_dependencies:
+  fake_async: ^1.3.1
+  flutter_lints: ">=3.0.1 <7.0.0"
+  flutter_test:
+    sdk: flutter

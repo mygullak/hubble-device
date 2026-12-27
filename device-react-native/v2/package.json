@@ -1,0 +1,33 @@
+{
+  "name": "@myhubble/device-react-native",
+  "version": "2.0.0",
+  "description": "Device token for Hubble claims, for React Native",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mygullak/hubble-device.git",
+    "directory": "device-react-native/v2"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@fingerprint/react-native": "^4.3.0",
+    "react-native": ">=0.80.0"
+  }
+}
